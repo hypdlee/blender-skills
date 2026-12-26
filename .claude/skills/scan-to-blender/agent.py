@@ -95,10 +95,14 @@ def build(path, mode="auto", label=None):
         affine = ras @ np.array(im.GetDirection()).reshape(3, 3) @ np.diag(im.GetSpacing())
         origin = ras @ im.GetOrigin()
         units = "mm RAS"
+    return surface(mask, affine, origin, kind, units, label)
+
+
+def surface(mask, affine, origin, kind, units, label, field=None):
     check(mask.sum() >= 8 and not mask.all(), "Empty, tiny or full selection")
     border = any(m[0].any() or m[-1].any() for m in
                  (mask.swapaxes(0, i) for i in range(3)))
-    v, f, _, _ = marching_cubes(np.pad(mask, 1).astype('f'), .5, allow_degenerate=False)
+    v, f, _, _ = marching_cubes(np.pad(mask if field is None else field, 1).astype('f'), .5, allow_degenerate=False)
     mesh = trimesh.Trimesh((v[:, ::-1] - 1) @ affine.T + origin, f, process=False)
     if mesh.volume < 0:
         mesh.invert()
@@ -107,6 +111,23 @@ def build(path, mode="auto", label=None):
     return mesh, dict(kind=kind, units=units, label=label, boundary_capped=bool(border),
                       triangles=len(f), bounds=mesh.bounds.tolist(),
                       warning="Research preview only. Verify against source. No clinical use.")
+
+
+def save(mesh, report, output, blender, colors=None, fields=None):
+    out = output.resolve()
+    out.mkdir(parents=True, exist_ok=False)
+    mesh.export(str(out / (report["kind"] + ".obj")), include_normals=False)
+    (out / "report.json").write_text(json.dumps(report, indent=2))
+    if colors is not None:
+        (out / 'ambiguity.json').write_text(json.dumps(colors.tolist()))
+        mask, ambiguity, origin = fields
+        np.savez_compressed(out / 'grid.npz', mask=mask, ambiguity=ambiguity,
+                            origin_ras_mm=origin, step_mm=2.)
+    print(report)
+    if blender:
+        subprocess.run([blender, "-b", "--factory-startup", "--disable-autoexec",
+                        "--python-exit-code", "1", "-P", str(Path(__file__).with_name("scene.py")),
+                        "--", str(out)], check=True)
 
 
 if __name__ == "__main__":
@@ -118,12 +139,4 @@ if __name__ == "__main__":
     p.add_argument("--blender", help="Blender executable or full path")
     args = p.parse_args()
     mesh, report = build(args.input, args.mode, args.label)
-    out = args.output.resolve()
-    out.mkdir(parents=True, exist_ok=False)
-    mesh.export(str(out / (report["kind"] + ".obj")), include_normals=False)
-    (out / "report.json").write_text(json.dumps(report, indent=2))
-    print(report)
-    if args.blender:
-        subprocess.run([args.blender, "-b", "--factory-startup", "--disable-autoexec",
-                        "--python-exit-code", "1", "-P", str(Path(__file__).with_name("scene.py")),
-                        "--", str(out)], check=True)
+    save(mesh, report, args.output, args.blender)

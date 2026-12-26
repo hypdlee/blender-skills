@@ -1,9 +1,13 @@
 ---
 name: scan-to-blender
-description: Build a local Blender research preview from a 3D MRI, a labelled segmentation or an X-ray silhouette. Use when asked to model scans in one command.
+description: Estimate distal femur shape from knee MRI or prepared silhouettes, or build a local Blender research preview from a 3D MRI, a labelled segmentation or an X-ray silhouette. Use when asked to model scans in one command.
 ---
 
 # Scan to Blender
+
+For knee or distal femur requests, read [v2 instructions](KNEE.md) first. Prefer a supplied reviewed mask. Use knee.py for learned inference with a compatible local training cohort. Never silently substitute a thresholded region for the requested anatomy. See [pilot results](RESULTS.md).
+
+## General preview workflow
 
 Run locally with de-identified inputs. Keep all inputs and outputs outside the checkout. Never upload scans, meshes, metadata or screenshots. Use a new private output directory per run.
 

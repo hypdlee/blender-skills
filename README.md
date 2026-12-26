@@ -1,5 +1,9 @@
 # Blender Co-Design
 
+**[Scan to Blender v2 · Knee and distal femur](.claude/skills/scan-to-blender/KNEE.md)** · [Pilot results](.claude/skills/scan-to-blender/RESULTS.md)
+
+Train locally on labelled MRI, estimate femur shape from prepared silhouettes, or align MRI with paired views using landmarks. Inspect vote ambiguity and refine a copy in Blender. The five-case SKI10 pilot used simulated outlines. Real radiographs remain untested.
+
 **[Scan to Blender agent · Setup and commands](.claude/skills/scan-to-blender/SKILL.md)**
 
 Create a Blender scene from a 3D MRI volume or a reviewed segmentation in one command. Raw MRI produces a bright-region preview. Single X-rays produce a silhouette with invented depth. Research visualization only. All processing stays local.
