@@ -1,0 +1,12 @@
+interface:
+  display_name: Blender Co-Design
+  short_description: Take turns refining Blender scenes with a contributor switch
+  default_prompt: Use $blender-co-design to review my scene and suggest one reversible
+    change.
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

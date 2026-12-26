@@ -23,6 +23,14 @@
 
 ---
 
+## Blender Co-Design
+
+This fork adds [Blender Co-Design](.claude/skills/blender-co-design/SKILL.md) to the original skill pack. Install the skills below. In Blender, open [contributor.py](.claude/skills/blender-co-design/scripts/contributor.py) in the Scripting workspace and click **Run Script** once per session. In the 3D Viewport press **N** and open **Co-Design**.
+
+Choose **Human** for feedback only, **Shared** to approve a proposed change, or **Assistant** for one scoped edit. Fill in **Next edit** and **Keep**, then send the request in chat. For example, “Use Blender Co-Design in Shared mode. Suggest two finishes for the arm housing. Keep the mounting holes and dimensions unchanged.”
+
+Save the scene to retain these fields. The switch records whose turn it is. Live editing requires a connected [Blender MCP bridge](docs/BLENDER_MCP_SETUP.md). The panel alone cannot run an agent or lock objects.
+
 ## Quick Start
 
 > **Marketplace listing is currently under review by Anthropic.**
@@ -32,19 +40,19 @@ Works with **Cursor**, **Claude Code**, **Kiro**, **Codex**, **Muse**, and **Ant
 
 **Claude Code**
 ```bash
-git clone https://github.com/arjun988/blender-skills.git
+git clone https://github.com/hypdlee/blender-skills.git
 cp -r blender-skills/.claude/skills /path/to/your/project/.claude/skills/
 ```
 
 **Cursor (Windows)**
 ```powershell
-git clone https://github.com/arjun988/blender-skills.git
+git clone https://github.com/hypdlee/blender-skills.git
 Copy-Item -Recurse -Force "blender-skills\.claude\skills\*" ".cursor\skills\"
 ```
 
 **Cursor (macOS / Linux)**
 ```bash
-git clone https://github.com/arjun988/blender-skills.git
+git clone https://github.com/hypdlee/blender-skills.git
 mkdir -p .cursor/skills
 cp -r blender-skills/.claude/skills/* .cursor/skills/
 ```
