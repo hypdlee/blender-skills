@@ -1,3 +1,25 @@
+# Blender Co-Design
+
+[Open the skill](.claude/skills/blender-co-design/SKILL.md) · [Get the Blender sidebar script](.claude/skills/blender-co-design/scripts/contributor.py) · [Install the skill pack](#quick-start)
+
+This fork adds a contributor switch to Blender. Choose who takes the next turn on your design.
+
+| Human | Shared | Assistant |
+| --- | --- | --- |
+| You edit. AI reviews only. | AI proposes options. You choose before it edits. | AI makes one requested change and hands control back. |
+
+### Show the switch in Blender
+
+1. Open `contributor.py` in Blender’s **Scripting** workspace and click **Run Script** once per session.
+2. In the **3D Viewport**, press **N** and select **Co-Design**.
+3. Choose a mode, fill in **Next edit** and **Keep**, then send your request in chat.
+
+> **Example in Shared mode** — Suggest two finishes for the robotic arm housing. Keep the mounting holes and dimensions unchanged.
+
+Save the scene to retain your settings. The panel records whose turn it is. Live editing requires a connected [Blender MCP bridge](docs/BLENDER_MCP_SETUP.md). The switch alone cannot launch an agent or lock objects.
+
+---
+
 ![Blender Skills](assets/Blender.png)
 
 <div align="center">
@@ -22,14 +44,6 @@
 </div>
 
 ---
-
-## Blender Co-Design
-
-This fork adds [Blender Co-Design](.claude/skills/blender-co-design/SKILL.md) to the original skill pack. Install the skills below. In Blender, open [contributor.py](.claude/skills/blender-co-design/scripts/contributor.py) in the Scripting workspace and click **Run Script** once per session. In the 3D Viewport press **N** and open **Co-Design**.
-
-Choose **Human** for feedback only, **Shared** to approve a proposed change, or **Assistant** for one scoped edit. Fill in **Next edit** and **Keep**, then send the request in chat. For example, “Use Blender Co-Design in Shared mode. Suggest two finishes for the arm housing. Keep the mounting holes and dimensions unchanged.”
-
-Save the scene to retain these fields. The switch records whose turn it is. Live editing requires a connected [Blender MCP bridge](docs/BLENDER_MCP_SETUP.md). The panel alone cannot run an agent or lock objects.
 
 ## Quick Start
 
