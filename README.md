@@ -1,5 +1,9 @@
 # Blender Co-Design
 
+**[Scan to Blender agent · Setup and commands](.claude/skills/scan-to-blender/SKILL.md)**
+
+Create a Blender scene from a 3D MRI volume or a reviewed segmentation in one command. Raw MRI produces a bright-region preview. Single X-rays produce a silhouette with invented depth. Research visualization only. All processing stays local.
+
 [Open the skill](.claude/skills/blender-co-design/SKILL.md) · [Get the Blender sidebar script](.claude/skills/blender-co-design/scripts/contributor.py) · [Install the skill pack](#quick-start)
 
 This fork adds a contributor switch to Blender. Choose who takes the next turn on your design.
