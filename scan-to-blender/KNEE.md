@@ -43,6 +43,6 @@ python knee.py TRAIN OUT4 --mri scan.nii.gz --ap front.png --lateral side.png --
 
 ## Inspect in Blender
 
-Open the .blend in Human mode. Blue marks low score ambiguity and orange high ambiguity using 1 − |2p − 1|. This is an uncalibrated heuristic. Clipping to a silhouette can create false certainty. The optional Smooth modifier starts disabled. Preserve the original and refine a copy with [Co-Design](../blender-co-design/SKILL.md).
+Open the .blend in Human mode. Blue marks low score ambiguity and orange high ambiguity using 1 − |2p − 1|. This is an uncalibrated heuristic. Clipping to a silhouette can create false certainty. The optional Smooth modifier starts disabled. Preserve the original and refine a copy with [Co-Design](../.claude/skills/blender-co-design/SKILL.md).
 
 Review report.json for frame, repair, clipping and training information. grid.npz contains the binary prediction, ambiguity field, grid origin and spacing, in z,y,x array order. For projection and benchmark modes, interpret origin_ras_mm in the reported local frame. OBJ omits units and overlay. Keep all results outside source control.

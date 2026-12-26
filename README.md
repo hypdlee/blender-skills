@@ -1,12 +1,12 @@
 # Blender Co-Design
 
-**[Scan to Blender v2 · Knee and distal femur](.claude/skills/scan-to-blender/KNEE.md)** · [Pilot results](.claude/skills/scan-to-blender/RESULTS.md)
+## [Scan to Blender agent](scan-to-blender/)
 
-Train locally on labelled MRI, estimate femur shape from prepared silhouettes, or align MRI with paired views using landmarks. Inspect vote ambiguity and refine a copy in Blender. The five-case SKI10 pilot used simulated outlines. Real radiographs remain untested.
+Create a local Blender scene from an MRI volume or a segmentation mask. The knee workflow learns from labelled scans and can estimate femur shape from prepared outlines. Single-view depth is inferred. Real radiographs remain untested. Research visualization only.
 
-**[Scan to Blender agent · Setup and commands](.claude/skills/scan-to-blender/SKILL.md)**
+[Setup and commands](scan-to-blender/README.md) · [Knee reconstruction](scan-to-blender/KNEE.md) · [Pilot results](scan-to-blender/RESULTS.md)
 
-Create a Blender scene from a 3D MRI volume or a reviewed segmentation in one command. Raw MRI produces a bright-region preview. Single X-rays produce a silhouette with invented depth. Research visualization only. All processing stays local.
+## Blender Co-Design contributor switch
 
 [Open the skill](.claude/skills/blender-co-design/SKILL.md) · [Get the Blender sidebar script](.claude/skills/blender-co-design/scripts/contributor.py) · [Install the skill pack](#quick-start)
 
